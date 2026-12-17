@@ -1,0 +1,21 @@
+# agri-gas-meta-analysis 运行参数快照
+timestamp        = 2026-12-17 10:19:48
+R_version        = R version 4.6.1 (2026-06-24 ucrt)
+input_csv        = C:\Users\15733\AppData\Roaming\Tencent\Marvis\User\oAN1i2bNuHpFm3mrHvX9JjFANr_o\workspace\conv_22f9f32deeae46369a19fd69c0b0c961\repo\ai4s-agri-n2o-meta\data\derived\valkama2024_n2o_input.csv
+outdir           = C:\Users\15733\AppData\Roaming\Tencent\Marvis\User\oAN1i2bNuHpFm3mrHvX9JjFANr_o\workspace\conv_22f9f32deeae46369a19fd69c0b0c961\repo\ai4s-agri-n2o-meta\analysis\output\run1
+measure          = ROM
+outcome_filter   = ALL
+i2_threshold     = 60
+min_k            = 3
+group            = moderator_om_type
+label_col        = citation
+study_label      = study_id
+tau2_estimator   = REML
+k_used           = 53
+n_records_input  = 53
+
+## 包版本
+metafor = 5.0.1
+ggplot2 = 4.0.3
+readr = 2.2.0
+dplyr = 1.2.1

@@ -1,0 +1,56 @@
+agri-gas-meta-analysis :: SUMMARY
+============================================================
+generated   : 2026-12-17 10:15:31
+input       : example_n2o_input.csv
+outcome     : cumulative_N2O
+measure     : ROM
+k           : 20
+------------------------------------------------------------
+OVERALL (REML random effects)
+  lnRR      : -0.2814 [-0.4140, -0.1488]
+  pct change: -24.53% [-33.90%, -13.83%]
+  p         : 0.0000 (达到统计显著)
+  tau2      : 0.05135
+  I2        : 84.89% (很高)
+  QE        : 79.62, p = 0.0000
+------------------------------------------------------------
+HETEROGENEITY GATE (G3)
+  I² = 84.9%，超过门槛，但已提供亚组/回归分析，满足要求。
+------------------------------------------------------------
+SUBGROUPS
+  om_type          Biochar              k= 8   -32.83% [ -48.91,  -11.70]  p=0.0044  I2=83.6%
+  om_type          Compost              k= 6   -25.08% [ -31.90,  -17.58]  p=0.0000  I2=0.0%
+  om_type          Crop residues        k= 6    -7.67% [ -15.99,    1.46]  p=0.0973  I2=9.2%
+  om_group         Biochar & Compost    k=14   -28.51% [ -38.96,  -16.26]  p=0.0000  I2=80.7%
+  om_group         Other organic inputs k= 6    -7.67% [ -15.99,    1.46]  p=0.0973  I2=9.2%
+  input_strategy   OM+N                 k=16   -23.67% [ -35.17,  -10.12]  p=0.0012  I2=88.0%
+  input_strategy   OM alone             k= 4   -28.04% [ -35.55,  -19.67]  p=0.0000  I2=0.0%
+  soil_texture     Sandy loam (SL)      k= 6    -1.45% [  -6.34,    3.70]  p=0.5742  I2=0.0%
+  soil_texture     Clay loam (CL)       k= 3   -36.58% [ -54.02,  -12.53]  p=0.0055  I2=72.4%
+  soil_texture     Sandy clay loam (SCL k= 3   -19.46% [ -34.14,   -1.51]  p=0.0350  I2=0.0%
+  soil_texture     Silt loam (SiL)      k= 3   -22.60% [ -43.87,    6.74]  p=0.1182  I2=63.6%
+------------------------------------------------------------
+META-REGRESSION
+  om_cn                k=17  slope= -0.00180  se= 0.00104  p=0.0844  R2=19.6%
+------------------------------------------------------------
+PUBLICATION BIAS (G5)
+  k = 20 ≥ 10，发表偏倚检验可执行。
+  Egger: intercept=-0.0743 z=-2.371 p=0.0177
+  Begg : tau=-0.2737 p=0.0983
+  Trim-fill: k0=7, adjusted=-13.40% [-26.00%, 1.33%]
+------------------------------------------------------------
+ROBUSTNESS
+  leave1out range: -26.40% ~ -20.97%
+  flagged (not removed): 2
+  verdict: 剔除后方向与显著性均未改变，结论稳健。
+------------------------------------------------------------
+FIGURES
+  forest                   forest_plot.png
+  funnel                   funnel_plot.png
+  baujat                   baujat_plot.png
+  subgroup_om_type         subgroup_forest_om_type.png
+  subgroup_om_group        subgroup_forest_om_group.png
+  subgroup_input_strategy  subgroup_forest_input_strategy.png
+  subgroup_soil_texture    subgroup_forest_soil_texture.png
+  metareg_om_cn            metareg_om_cn.png
+============================================================

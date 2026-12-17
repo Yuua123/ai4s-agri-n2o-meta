@@ -1,0 +1,20 @@
+# R session junk
+.Rhistory
+.RData
+.Rproj.user/
+*.Rproj
+
+# Keep the reference run and the example run; ignore scratch runs
+analysis/output/*/
+!analysis/output/run1/
+!analysis/output/run1/**
+!analysis/output/example_run/
+!analysis/output/example_run/**
+
+# Console dumps from local experimentation
+analysis/output/*console*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

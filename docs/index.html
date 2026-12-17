@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>农业温室气体 Meta 分析 SKILL — N₂O 有机物料投入的复现分析</title>
+<meta name="description" content="一个面向农业温室气体田间试验的可复现 Meta 分析 SKILL，以及用它复现 Valkama et al. (2024) 欧洲农田 N2O 有机物料投入 Meta 分析的完整结果。">
+<style>
+  :root{
+    --ink:#1a211c;
+    --ink-soft:#48524a;
+    --ink-faint:#74807a;
+    --rule:#d9ded9;
+    --paper:#fbfaf7;
+    --card:#ffffff;
+    --moss:#3f6b4a;
+    --moss-light:#eaf0ea;
+    --clay:#a2542f;
+    --clay-light:#f6ece5;
+    --sky:#3a5a78;
+    --sky-light:#e9eef3;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:16px;
+    line-height:1.75;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px;}
+
+  /* ---------- hero ---------- */
+  header.hero{
+    border-bottom:1px solid var(--rule);
+    background:linear-gradient(180deg,#f4f6f1 0%,var(--paper) 100%);
+    padding:64px 0 44px;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--moss);
+    margin:0 0 18px;
+  }
+  h1{
+    font-family:Georgia,"Songti SC","SimSun",serif;
+    font-size:clamp(28px,4.2vw,42px);
+    line-height:1.28;
+    font-weight:600;
+    margin:0 0 18px;
+    letter-spacing:-.01em;
+  }
+  .lede{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:44em;
+    margin:0 0 8px;
+  }
+  .lede + .lede{margin-top:12px;}
+  .meta-line{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--ink-faint);
+    margin-top:26px;
+    padding-top:18px;
+    border-top:1px dotted var(--rule);
+  }
+  .meta-line span{display:inline-block;margin-right:22px;}
+
+  /* ---------- key numbers ---------- */
+  .keynums{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:14px;
+    margin:32px 0 0;
+  }
+  .keynum{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:18px 18px 16px;
+  }
+  .keynum .v{
+    font-family:Georgia,serif;
+    font-size:28px;
+    font-weight:600;
+    line-height:1.15;
+    color:var(--moss);
+    display:block;
+  }
+  .keynum .v.warn{color:var(--clay);}
+  .keynum .k{
+    font-size:12.5px;
+    color:var(--ink-faint);
+    display:block;
+    margin-top:8px;
+    line-height:1.5;
+  }
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0;border-bottom:1px solid var(--rule);}
+  section:last-of-type{border-bottom:none;}
+  h2{
+    font-family:Georgia,"Songti SC",serif;
+    font-size:25px;
+    font-weight:600;
+    margin:0 0 6px;
+    letter-spacing:-.01em;
+  }
+  h2 .num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--moss);
+    font-weight:400;
+    margin-right:12px;
+    letter-spacing:.06em;
+  }
+  h3{
+    font-size:17px;
+    font-weight:600;
+    margin:34px 0 10px;
+    color:var(--ink);
+  }
+  p{margin:0 0 16px;}
+  .sec-intro{color:var(--ink-soft);max-width:46em;margin-bottom:28px;}
+
+  /* ---------- problem cards ---------- */
+  .problems{display:grid;gap:14px;margin-top:24px;}
+  .problem{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--clay);
+    border-radius:4px;
+    padding:18px 20px;
+  }
+  .problem .bad{
+    font-family:var(--mono);
+    font-size:12px;
+    color:var(--clay);
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:8px;
+  }
+  .problem .bad::before{content:"✕  ";}
+  .problem .fix{
+    display:block;
+    margin-top:10px;
+    padding-top:10px;
+    border-top:1px dotted var(--rule);
+    font-size:14.5px;
+    color:var(--moss);
+  }
+  .problem .fix::before{content:"→  ";font-family:var(--mono);}
+
+  /* ---------- workflow ---------- */
+  .flow{
+    background:var(--card);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:26px 20px;
+    margin:26px 0;
+    overflow-x:auto;
+  }
+  .flow svg{display:block;margin:0 auto;max-width:100%;height:auto;}
+
+  /* ---------- tables ---------- */
+  .tablewrap{overflow-x:auto;margin:22px 0;border:1px solid var(--rule);border-radius:6px;background:var(--card);}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;}
+  caption{
+    caption-side:top;
+    text-align:left;
+    padding:14px 16px 10px;
+    font-size:13px;
+    color:var(--ink-faint);
+    border-bottom:1px solid var(--rule);
+  }
+  caption b{color:var(--ink-soft);font-weight:600;}
+  th,td{padding:10px 16px;text-align:left;border-bottom:1px solid #eef0ec;}
+  th{
+    font-weight:600;
+    font-size:12.5px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    background:#f7f8f5;
+    white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:none;}
+  td.num,th.num{text-align:right;font-family:var(--mono);font-size:13.5px;white-space:nowrap;}
+  tr.hi td{background:var(--moss-light);}
+  tr.rev td{background:var(--clay-light);}
+  .chg-neg{color:var(--moss);font-weight:600;}
+  .chg-pos{color:var(--clay);font-weight:600;}
+  .tag{
+    display:inline-block;
+    font-family:var(--mono);
+    font-size:11px;
+    padding:1px 6px;
+    border-radius:3px;
+    background:var(--sky-light);
+    color:var(--sky);
+    vertical-align:middle;
+  }
+  .tag.stop{background:var(--clay-light);color:var(--clay);}
+  .tag.ok{background:var(--moss-light);color:var(--moss);}
+
+  /* ---------- figures ---------- */
+  figure{margin:30px 0;}
+  figure img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1px solid var(--rule);
+    border-radius:6px;
+    background:#fff;
+  }
+  figcaption{
+    font-size:13px;
+    color:var(--ink-faint);
+    margin-top:10px;
+    line-height:1.6;
+  }
+
+  /* ---------- callout ---------- */
+  .callout{
+    background:var(--sky-light);
+    border-left:3px solid var(--sky);
+    border-radius:4px;
+    padding:16px 20px;
+    margin:24px 0;
+    font-size:15px;
+    color:#2c4459;
+  }
+  .callout b{color:#1e3346;}
+  .callout.clay{background:var(--clay-light);border-left-color:var(--clay);color:#7a3d21;}
+  .callout.clay b{color:#5e2f19;}
+
+  /* ---------- code ---------- */
+  pre{
+    background:#22271f;
+    color:#e6e9e2;
+    border-radius:6px;
+    padding:18px 20px;
+    overflow-x:auto;
+    font-family:var(--mono);
+    font-size:13px;
+    line-height:1.7;
+    margin:18px 0;
+  }
+  code{font-family:var(--mono);font-size:.92em;background:#eef0ec;padding:1px 5px;border-radius:3px;}
+  pre code{background:none;padding:0;font-size:inherit;color:inherit;}
+
+  /* ---------- scope list ---------- */
+  ul.scope{list-style:none;padding:0;margin:20px 0;}
+  ul.scope li{
+    padding:12px 0 12px 26px;
+    border-bottom:1px dotted var(--rule);
+    position:relative;
+    font-size:15px;
+  }
+  ul.scope li:last-child{border-bottom:none;}
+  ul.scope li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--clay);
+    font-family:var(--mono);
+  }
+  ul.scope li b{color:var(--ink);}
+
+  /* ---------- footer ---------- */
+  footer{
+    padding:44px 0 60px;
+    font-size:13.5px;
+    color:var(--ink-faint);
+    background:#f4f6f1;
+  }
+  footer p{margin:0 0 10px;}
+  footer a{color:var(--moss);text-decoration:none;border-bottom:1px solid #c3d2c6;}
+  footer a:hover{border-bottom-color:var(--moss);}
+  .cite{
+    font-size:12.5px;
+    line-height:1.7;
+    color:var(--ink-faint);
+    padding-left:16px;
+    border-left:2px solid var(--rule);
+    margin-top:16px;
+  }
+
+  @media (max-width:600px){
+    header.hero{padding:40px 0 32px;}
+    section{padding:38px 0;}
+    th,td{padding:8px 10px;}
+    .keynum .v{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">AI4S Workflow · D2RS 2026 Autumn · Week 03</p>
+    <h1>把 Meta 分析里那些靠经验拍板的判断，写成脚本里的关卡</h1>
+    <p class="lede">
+      一个面向农业温室气体（N₂O / CH₄）田间试验的可复现 Meta 分析 SKILL。
+      它不替你决定哪些研究该纳入、不替你补缺失的 SD、也不替你说这个结论够不够发表，
+      但在你准备写"显著减排"之前，它会先把 I²、k 和偏倚检验的结果摆出来。
+    </p>
+    <p class="lede">
+      然后用它复现了一篇已发表的欧洲农田 N₂O Meta 分析：53 条田间观测，
+      从原始均值和标准差出发，得到 −11.81% 的合并效应。
+    </p>
+
+    <div class="keynums">
+      <div class="keynum">
+        <span class="v">−11.81%</span>
+        <span class="k">有机物料输入的合并 N₂O 变化<br>95% CI [−22.07, −0.21]，k = 53</span>
+      </div>
+      <div class="keynum">
+        <span class="v warn">89.2%</span>
+        <span class="k">研究间异质性 I²<br>高于门槛，禁止单独引用合并值</span>
+      </div>
+      <div class="keynum">
+        <span class="v">7 种</span>
+        <span class="k">有机物料类型<br>堆肥 −25.1%，沼液 +6.7%，方向相反</span>
+      </div>
+      <div class="keynum">
+        <span class="v">12 张</span>
+        <span class="k">自动产出图表<br>森林图、漏斗图、Baujat、亚组面板</span>
+      </div>
+    </div>
+
+    <p class="meta-line">
+      <span>复现对象：Valkama et al. (2024) EJSS 75(3) e13488</span>
+      <span>数据：Zenodo 10.5281/zenodo.10907112 (CC BY 4.0)</span>
+      <span>R 4.6.1 · metafor 5.0.1</span>
+    </p>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <h2><span class="num">01</span>这个 SKILL 解决什么</h2>
+    <p class="sec-intro">
+      做过 Meta 分析的人大概都见过下面这几个场面。它们不是代码问题，是判断问题，
+      而判断问题最容易在不同的人、不同的时间做出不一样的选择。
+    </p>
+
+    <div class="problems">
+      <div class="problem">
+        <span class="bad">合并出 −12%，p &lt; 0.05，写"有机物料显著减排"</span>
+        但 I² = 89%。这个数字不是结论，是一堆互相打架的研究的平均值。
+        <span class="fix">I² 超过门槛，必须先做亚组或 meta 回归，否则报告里不许出现单独一个合并值。</span>
+      </div>
+
+      <div class="problem">
+        <span class="bad">某个研究的 SD 缺失，顺手用同类研究的均值补上</span>
+        精度是编出来的，后面那个看起来很窄的置信区间也是编的。
+        <span class="fix">报出是哪几行缺、缺哪个字段，用插补还是剔除由人决定，脚本不替人决定。</span>
+      </div>
+
+      <div class="problem">
+        <span class="bad">k = 6，跑个 Egger 检验，p = 0.31，写"未发现发表偏倚"</span>
+        k 不到 10 时这个检验基本没有功效，p = 0.31 什么都不说明。
+        <span class="fix">输出"无法评估"，而不是一个会被误读成清白的 p 值。</span>
+      </div>
+
+      <div class="problem">
+        <span class="bad">一个离群点把结果带走了，删掉</span>
+        删不删是科学判断，不是统计判断。脚本没有资格替研究者做这个决定。
+        <span class="fix">算出 studentized residual 和 Cook's D，标出来，留在模型里。</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workflow">
+  <div class="wrap">
+    <h2><span class="num">02</span>SKILL 怎么工作</h2>
+    <p class="sec-intro">
+      七个关卡顺序执行。任何一关失败，流程停下并把原因写进 <code>analysis.log</code>，
+      不会产出一份中间有洞的报告。
+    </p>
+
+    <div class="flow">
+      <svg viewBox="0 0 880 168" role="img" aria-label="Meta 分析七道关卡流程：G0 环境、G1 校验、G2 效应量、G3 异质性、G4 调节效应、G5 诊断、G6 出图，最终生成报告">
+        <defs>
+          <marker id="arw" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#9aa79c"/>
+          </marker>
+        </defs>
+        <g font-family="-apple-system,Segoe UI,Microsoft YaHei,sans-serif" font-size="12.5">
+          <g>
+            <rect x="8" y="42" width="112" height="66" rx="5" fill="#fff" stroke="#cdd6ce" stroke-width="1.4"/>
+            <text x="64" y="66" text-anchor="middle" fill="#3f6b4a" font-family="monospace" font-size="11.5">G0</text>
+            <text x="64" y="86" text-anchor="middle" fill="#1a211c">环境检查</text>
+            <text x="64" y="101" text-anchor="middle" fill="#74807a" font-size="10.5">不静默装包</text>
+          </g>
+          <line x1="122" y1="75" x2="140" y2="75" stroke="#9aa79c" stroke-width="1.4" marker-end="url(#arw)"/>
+          <g>
+            <rect x="142" y="42" width="112" height="66" rx="5" fill="#fff" stroke="#cdd6ce" stroke-width="1.4"/>
+            <text x="198" y="66" text-anchor="middle" fill="#3f6b4a" font-family="monospace" font-size="11.5">G1</text>
+            <text x="198" y="86" text-anchor="middle" fill="#1a211c">数据校验</text>
+            <text x="198" y="101" text-anchor="middle" fill="#74807a" font-size="10.5">不插补 不删行</text>
+          </g>
+          <line x1="256" y1="75" x2="274" y2="75" stroke="#9aa79c" stroke-width="1.4" marker-end="url(#arw)"/>
+          <g>
+            <rect x="276" y="42" width="112" height="66" rx="5" fill="#fff" stroke="#cdd6ce" stroke-width="1.4"/>
+            <text x="332" y="66" text-anchor="middle" fill="#3f6b4a" font-family="monospace" font-size="11.5">G2</text>
+            <text x="332" y="86" text-anchor="middle" fill="#1a211c">效应量</text>
+            <text x="332" y="101" text-anchor="middle" fill="#74807a" font-size="10.5">delta 法算 lnRR</text>
+          </g>
+          <line x1="390" y1="75" x2="408" y2="75" stroke="#9aa79c" stroke-width="1.4" marker-end="url(#arw)"/>
+          <g>
+            <rect x="410" y="42" width="112" height="66" rx="5" fill="#f6ece5" stroke="#c98a63" stroke-width="1.6"/>
+            <text x="466" y="66" text-anchor="middle" fill="#a2542f" font-family="monospace" font-size="11.5">G3</text>
+            <text x="466" y="86" text-anchor="middle" fill="#1a211c" font-weight="600">异质性关卡</text>
+            <text x="466" y="101" text-anchor="middle" fill="#a2542f" font-size="10.5">I² &gt; 60% 拦停</text>
+          </g>
+          <line x1="524" y1="75" x2="542" y2="75" stroke="#9aa79c" stroke-width="1.4" marker-end="url(#arw)"/>
+          <g>
+            <rect x="544" y="42" width="112" height="66" rx="5" fill="#fff" stroke="#cdd6ce" stroke-width="1.4"/>
+            <text x="600" y="66" text-anchor="middle" fill="#3f6b4a" font-family="monospace" font-size="11.5">G4</text>
+            <text x="600" y="86" text-anchor="middle" fill="#1a211c">调节效应</text>
+            <text x="600" y="101" text-anchor="middle" fill="#74807a" font-size="10.5">k &lt; 3 标不足</text>
+          </g>
+          <line x1="658" y1="75" x2="676" y2="75" stroke="#9aa79c" stroke-width="1.4" marker-end="url(#arw)"/>
+          <g>
+            <rect x="678" y="42" width="112" height="66" rx="5" fill="#fff" stroke="#cdd6ce" stroke-width="1.4"/>
+            <text x="734" y="66" text-anchor="middle" fill="#3f6b4a" font-family="monospace" font-size="11.5">G5</text>
+            <text x="734" y="86" text-anchor="middle" fill="#1a211c">偏倚诊断</text>
+            <text x="734" y="101" text-anchor="middle" fill="#74807a" font-size="10.5">只标不删</text>
+          </g>
+          <text x="440" y="24" text-anchor="middle" fill="#74807a" font-size="11.5" font-family="monospace">可复现分析链路</text>
+          <line x1="20" y1="128" x2="860" y2="128" stroke="#d9ded9" stroke-width="1" stroke-dasharray="3 3"/>
+          <text x="440" y="147" text-anchor="middle" fill="#48524a" font-size="11.5">G6 出图 → report.md · summary.txt · analysis.log · rerun.sh</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>表 1</b>　七道关卡各自检查什么，失败时怎么处理</caption>
+        <thead>
+          <tr><th>关卡</th><th>检查内容</th><th>失败行为</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>G0</code> 环境</td>
+            <td>R ≥ 4.2；metafor / ggplot2 / readr / dplyr 版本</td>
+            <td>打印安装命令后停止，<span class="tag stop">绝不静默安装</span></td>
+          </tr>
+          <tr>
+            <td><code>G1</code> 校验</td>
+            <td>必填字段、缺失值、均值正负、SD 非负、样本量 ≥ 2、study_id 重复</td>
+            <td>逐行报告行号与字段名，<span class="tag stop">不插补 不删除</span></td>
+          </tr>
+          <tr>
+            <td><code>G2</code> 效应量</td>
+            <td>从均值 / SD / 样本量按 delta 法算 lnRR 与方差</td>
+            <td>统计量不全的记录排除并列出 ID</td>
+          </tr>
+          <tr class="hi">
+            <td><code>G3</code> 异质性</td>
+            <td>I² &gt; 60% 且未做调节效应分析时拦截</td>
+            <td><span class="tag ok">拒绝把合并值作为唯一结论</span></td>
+          </tr>
+          <tr>
+            <td><code>G4</code> 调节</td>
+            <td>离散变量做亚组、连续变量做 meta 回归，k &lt; 3 的组不合并</td>
+            <td>不足的组标注"insufficient"</td>
+          </tr>
+          <tr>
+            <td><code>G5</code> 诊断</td>
+            <td>k ≥ 10 才做 Egger / Begg / trim-fill；留一法；影响点标记</td>
+            <td>k &lt; 10 明确写"无法评估"；影响点只标不删</td>
+          </tr>
+          <tr>
+            <td><code>G6</code> 出图</td>
+            <td>森林图、漏斗图、Baujat、亚组面板、回归气泡图</td>
+            <td>固定主题与 dpi，重跑可复现</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="reproduce">
+  <div class="wrap">
+    <h2><span class="num">03</span>拿一篇已发表的论文验一遍</h2>
+    <p class="sec-intro">
+      一套检查清单证明不了什么，所以拿它复现了一篇已发表的 Meta 分析。
+      选它的理由有三条：作者把完整数据库公开了，所以复现可以从原始均值出发而不是直接搬作者算好的效应量；
+      数据本身异质性很高（I² ≈ 89%），正好是各种模型会分道扬镳的区间；
+      原文报告了多个亚组数字，可以不止对一个数。
+    </p>
+
+    <p>
+      数据是 Valkama 等 (2024) 发表在 <i>European Journal of Soil Science</i> 的欧洲农田土壤管理减排 N₂O Meta 分析，
+      数据库在 Zenodo 公开（CC BY 4.0），53 条田间观测，有机物料投入 vs 矿质氮对照，累计 N₂O 通量。
+      复现时用原始均值和 SD 独立重算效应量，没有使用作者的 ln(R) 列。
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>表 2</b>　原文报告值与本项目复现值对照。k 与原文 n 完全对应</caption>
+        <thead>
+          <tr><th>指标</th><th class="num">原文</th><th class="num">本项目复现</th><th>判断</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>有机物料总体效应</td>
+            <td class="num">≈ −10%</td>
+            <td class="num"><b>−11.81%</b> [−22.07, −0.21]</td>
+            <td>同向同量级，区间更宽</td>
+          </tr>
+          <tr class="hi">
+            <td>堆肥 Compost</td>
+            <td class="num">−25% (n=6)</td>
+            <td class="num"><b>−25.08%</b> (k=6, I²=0%)</td>
+            <td>基本精确复现</td>
+          </tr>
+          <tr class="hi">
+            <td>生物炭 Biochar</td>
+            <td class="num">−33% (n=8)</td>
+            <td class="num"><b>−32.83%</b> (k=8, I²=84%)</td>
+            <td>基本精确复现</td>
+          </tr>
+          <tr>
+            <td>其他有机物单施 <sup>†</sup></td>
+            <td class="num">−16% (n=17)</td>
+            <td class="num"><b>−17.04%</b> (k=17)</td>
+            <td>差约 1 个百分点</td>
+          </tr>
+          <tr>
+            <td>其他有机物配施氮肥 <sup>†</sup></td>
+            <td class="num">+14% (n=22)</td>
+            <td class="num"><b>+12.02%</b> (k=22)</td>
+            <td>差约 2 个百分点</td>
+          </tr>
+          <tr>
+            <td>C/N 比效应</td>
+            <td class="num">C/N 越高减排越强</td>
+            <td class="num">slope −0.0021, p=0.046</td>
+            <td>方向一致，强度温和</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p style="font-size:13px;color:var(--ink-faint);margin-top:-6px;">
+      <sup>†</sup> 带此标记的两行按原文口径计算，即先剔除生物炭与堆肥共 14 条记录，其余 39 条再按施用策略分组。
+      这与第 04 节表 4 中全样本的口径不同（全样本 OM alone k=21、OM+N k=32），两组数字不能直接对照。
+    </p>
+
+    <p>
+      堆肥和生物炭这两个数字几乎精确复现，是整条链路正确最直接的证据——公式、方差推导、REML 实现，
+      任一处出错都不可能同时对上这两个。总体效应比原文低约 2 个百分点，来自 τ² 的估计方式差异：
+      改用作者已算好的效应量合并得 −11.06%，与独立重算的 −11.81% 相差不到 1 个百分点。
+    </p>
+
+    <figure>
+      <img src="figures/forest_plot.png" alt="53 条研究的森林图，右侧为 REML 随机效应合并线与 95% 置信区间">
+      <figcaption>
+        图 1　53 条研究的森林图。每行一个观测，方块为效应量、横线为 95% CI，菱形为 REML 随机效应合并值 −11.81%。
+        视觉上能直接看出为什么 I² 会到 89%：点散布的宽度远大于各自的置信区间。
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="findings">
+  <div class="wrap">
+    <h2><span class="num">04</span>复现出来的三个判断</h2>
+
+    <h3>一、I² = 89% 不是噪声，是结构</h3>
+    <p>
+      把总体按投入物料类型拆开，异质性立刻有了来源。堆肥和生物炭稳定减排 25–33%，堆肥那一组的 I² 甚至降到 0；
+      而沼液和沼渣方向相反，是增加排放。把七种物料平均成一个"有机物料"总体，
+      等于把两个相反的东西加在一起取平均，得到的 −12% 只是一个碰巧为负的数。
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>表 3</b>　按有机物料类型分组（k ≥ 3 才合并）。绿色为减排，暖色为增排</caption>
+        <thead>
+          <tr><th>物料类型</th><th class="num">k</th><th class="num">N₂O 变化</th><th class="num">95% CI</th><th class="num">p</th><th class="num">I²</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td>生物炭 Biochar</td><td class="num">8</td><td class="num chg-neg">−32.83%</td><td class="num">[−48.91, −11.70]</td><td class="num">0.004</td><td class="num">83.6%</td></tr>
+          <tr class="hi"><td>堆肥 Compost</td><td class="num">6</td><td class="num chg-neg">−25.08%</td><td class="num">[−31.90, −17.58]</td><td class="num">&lt;0.001</td><td class="num">0.0%</td></tr>
+          <tr><td>绿肥 Green manure</td><td class="num">9</td><td class="num chg-neg">−16.45%</td><td class="num">[−49.58, 38.44]</td><td class="num">0.485</td><td class="num">84.1%</td></tr>
+          <tr><td>作物残体 Crop residues</td><td class="num">10</td><td class="num chg-neg">−6.59%</td><td class="num">[−14.68, 2.27]</td><td class="num">0.140</td><td class="num">6.7%</td></tr>
+          <tr><td>畜禽粪肥 Livestock manure</td><td class="num">3</td><td class="num chg-neg">−2.94%</td><td class="num">[−14.46, 10.13]</td><td class="num">0.643</td><td class="num">0.0%</td></tr>
+          <tr class="rev"><td>沼渣 Digestate</td><td class="num">7</td><td class="num chg-pos">+16.30%</td><td class="num">[−16.37, 61.72]</td><td class="num">0.370</td><td class="num">67.3%</td></tr>
+          <tr class="rev"><td>沼液 Slurry</td><td class="num">10</td><td class="num chg-pos">+6.69%</td><td class="num">[−23.57, 48.91]</td><td class="num">0.704</td><td class="num">77.6%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="figures/subgroup_forest_om_type.png" alt="按有机物料类型分组的亚组森林图">
+      <figcaption>
+        图 2　物料类型亚组森林图。生物炭与堆肥两组单独看都显著，方向一致；
+        但绿肥、沼渣、沼液三组的置信区间都跨过零，说明这几类物料的证据还不够下判断。
+      </figcaption>
+    </figure>
+
+    <h3>二、单施和配施是两种措施，不该合并</h3>
+    <p>
+      单施有机物减排 −20.49%（k=21，显著），配施矿质氮只有 −5.79%（k=32，p = 0.47，不显著）。
+      配施氮肥本来就是为了保产，减排效果被抵消，这在农艺上讲得通——额外氮输入会刺激 N₂O 产生，
+      抵消一部分有机物带来的减排。原文报告的 −16% 和 +14%，在限定到非生物炭/堆肥子集后复现为 −17.04% 和 +12.02%，方向一致。
+    </p>
+
+    <div class="tablewrap">
+      <table>
+        <caption><b>表 4</b>　按施用策略分组</caption>
+        <thead>
+          <tr><th>施用策略</th><th class="num">k</th><th class="num">N₂O 变化</th><th class="num">95% CI</th><th class="num">p</th><th class="num">I²</th></tr>
+        </thead>
+        <tbody>
+          <tr class="hi"><td>单施有机物料 OM alone</td><td class="num">21</td><td class="num chg-neg">−20.49%</td><td class="num">[−33.60, −4.79]</td><td class="num">0.013</td><td class="num">79.4%</td></tr>
+          <tr><td>配施矿质氮 OM+N</td><td class="num">32</td><td class="num chg-neg">−5.79%</td><td class="num">[−19.99, 10.93]</td><td class="num">0.474</td><td class="num">90.8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure>
+      <img src="figures/subgroup_forest_input_strategy.png" alt="按施用策略分组的亚组森林图">
+      <figcaption>图 3　施用策略亚组。单施组显著、配施组不显著，两组置信区间大范围重叠，因此不能宣称两者存在确定差异。</figcaption>
+    </figure>
+
+    <h3>三、结果稳健，但"稳健"不等于"没有偏倚"</h3>
+    <p>
+      留一法剔除 53 次，合并值在 −14.06% 到 −9.63% 之间摆动，没有一次翻转方向——
+      说明没有哪一篇研究在单独支撑这个结论。Egger 检验 p = 0.972、Begg 检验 p = 0.982、
+      trim-and-fill 估计缺失研究数 k0 = 0，四项高影响点被标记但未剔除，剔除后结论不变。
+    </p>
+
+    <div class="callout clay">
+      <b>但这里必须写清楚一件事。</b> Egger 和 Begg 都不显著，<b>不能</b>当成"没有发表偏倚"的证据。
+      这个领域小样本试验的非显著结果本来就不容易发表，漏斗图的对称性和真实的效应-精度关系在这类数据里分不开。
+      三项检验只能说"没有检测到明显的不对称"，它是一次敏感性检查，不是一张无罪判决书。
+    </div>
+
+    <figure>
+      <img src="figures/funnel_plot.png" alt="漏斗图，横轴效应量、纵轴标准误，附伪 95% 置信边界">
+      <figcaption>图 4　漏斗图。点的分布大致对称，但 53 个点里高精度区（下半部）的点很少，这正是小样本效应难以排除的原因。</figcaption>
+    </figure>
+
+    <figure>
+      <img src="figures/baujat_plot.png" alt="Baujat 图，横轴对异质性的贡献、纵轴对合并效应的影响">
+      <figcaption>
+        图 5　Baujat 图。右上角同时高异质性贡献、高影响的点是值得单独回原文核对的研究，
+        但脚本不替你删除它们。
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="boundary">
+  <div class="wrap">
+    <h2><span class="num">05</span>复现的边界</h2>
+    <p class="sec-intro">
+      把边界写清楚，是为了让这套东西别在边界之外被用。
+    </p>
+
+    <ul class="scope">
+      <li><b>复现的是统计链路，不是原文的完整纳入排除流程。</b>文献检索、全文筛选、偏倚评分都在上游，不在这个 SKILL 的范围内。</li>
+      <li><b>不做文献检索和 PDF 数据提取。</b>输入表必须是已经从原文里提好的。</li>
+      <li><b>不替研究者做纳入排除判断。</b>哪些研究该进、哪些该出，是专业判断，不是脚本能编码的东西。</li>
+      <li><b>不做 GRADE / CINeMA 证据分级。</b>那是另一套方法学体系，不能用一个 p 值替代。</li>
+      <li><b>不给政策建议。</b>"堆肥平均减排 25%" 是对一个数据集的描述；"应该推广堆肥" 不是这个脚本能说的话。</li>
+      <li><b>不承诺发表。</b>统计跑通了不等于结论成立。</li>
+    </ul>
+
+    <div class="callout">
+      <b>关于总体效应 −11.81% 该怎么读。</b>
+      这个数字对这批数据是真的，但它的含义被 I² = 89% 限制住了。
+      有用的陈述是亚组层面的：堆肥和生物炭能稳定减排 25–33%，沼液和沼渣不能。
+      把七种物料平均成一个"有机物料减排 12%"，会同时丢掉这两条信息。
+    </div>
+
+    <h3>连续调节变量</h3>
+    <p>
+      C/N 比是唯一达到显著的连续调节变量：slope = −0.0021，p = 0.046，R² = 14%。
+      方向与原文一致（C/N 越高，减排越强），但只能解释 14% 的组间变异，说明还有大量变异来自未测量的因素。
+      施用量的 meta 回归不显著（p = 0.34），土壤 pH（p = 0.88）和有机碳（p = 0.72）也都不显著。
+    </p>
+
+    <figure>
+      <img src="figures/metareg_om_cn.png" alt="C/N 比与效应量的 meta 回归气泡图，气泡大小代表权重">
+      <figcaption>图 6　C/N 比 meta 回归。趋势为负（C/N 越高减排越强），但点很散，R² 仅 14%，不宜过度解读斜率大小。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="reproduce-code">
+  <div class="wrap">
+    <h2><span class="num">06</span>怎么自己跑一遍</h2>
+    <p class="sec-intro">
+      环境要求 R ≥ 4.2，需要 metafor、ggplot2、readr、dplyr（patchwork 与 readxl 用于出图和数据准备）。
+    </p>
+
+<pre><code>install.packages(c("metafor", "ggplot2", "readr", "dplyr", "patchwork", "readxl"))</code></pre>
+
+    <p>一键复现本次全部分析：</p>
+
+<pre><code>bash analysis/run_all.sh
+
+# 如果 Rscript 不在 PATH 上
+RSCRIPT=/path/to/Rscript bash analysis/run_all.sh</code></pre>
+
+    <p>只跑 SKILL 本体，换成自己的数据：</p>
+
+<pre><code>Rscript skills/agri-gas-meta-analysis/scripts/run_pipeline.R \
+  --input  my_effects.csv \
+  --outdir out \
+  --measure ROM \
+  --i2-threshold 60 \
+  --min-k 3</code></pre>
+
+    <p>输入是一行一个效应量观测的 CSV，最少的九列：</p>
+
+<pre><code>study_id, citation, outcome,
+treatment_mean, treatment_sd, n_treatment,
+control_mean,   control_sd,   n_control</code></pre>
+
+    <p>
+      所有以 <code>moderator_</code> 开头的列会被自动扫描：不同取值 ≤ 10 个按离散做亚组，否则按连续做 meta 回归。
+      也可以直接给算好的效应量（<code>effect_size</code> + <code>effect_size_var</code> + <code>measure</code>）。
+    </p>
+
+    <p>
+      产物包括 <code>report.md</code>、<code>summary.txt</code>、<code>analysis.log</code>、
+      <code>rerun.sh</code>、<code>run_parameters.txt</code>、<code>sessionInfo.txt</code>，
+      以及 <code>data/</code> 下各关卡的表格和 <code>figures/</code> 下 12 张图。
+    </p>
+
+    <div class="callout">
+      <b>一个诚实的提醒。</b>上面所有数字都是这套脚本在 Valkama 等 (2024) 的公开数据上跑出来的。
+      换一份数据，结论会完全不同，而且很可能是相反的。这个 SKILL 的价值在于让那份数据的处理过程可以被别人重跑一遍，
+      不在于它跑出了 −11.81% 这个数。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>ai4s-agri-n2o-meta</b>　代码 MIT 许可，参考数据集 CC BY 4.0 许可，不在 MIT 覆盖范围内。</p>
+    <p>
+      <a href="https://github.com/Yuua123/ai4s-agri-n2o-meta">GitHub 仓库</a>　·
+      <a href="https://github.com/Yuua123/ai4s-agri-n2o-meta/blob/main/skills/agri-gas-meta-analysis/SKILL.md">SKILL.md</a>　·
+      <a href="https://github.com/Yuua123/ai4s-agri-n2o-meta/blob/main/analysis/output/run1/report.md">完整分析报告</a>
+    </p>
+    <div class="cite">
+      数据集：Valkama, E., Tzemi, D., Esparza-Robles, U. R., Syp, A., O'Toole, A., &amp; Maenhout, P. (2024).
+      <i>Database to: Effectiveness of soil management strategies for mitigation of N2O emissions in European arable land: a meta-analysis</i> [Data set].
+      Zenodo. https://doi.org/10.5281/zenodo.10907112<br>
+      原论文：Valkama et al. (2024). <i>European Journal of Soil Science</i>, 75(3), e13488. https://doi.org/10.1111/ejss.13488
+    </div>
+    <p style="margin-top:20px;font-size:12px;">D2RS 2026 Autumn · Week 03 AI4S 项目作业　·　分析环境 R 4.6.1 / metafor 5.0.1　·　本站为静态页面，无外部依赖</p>
+  </div>
+</footer>
+
+</body>
+</html>

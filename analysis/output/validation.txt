@@ -1,0 +1,36 @@
+== 输入契约校验 ==
+读入记录数: 53；列数: 26
+
+[模式] raw_statistics —— 由均值/标准差/重复数计算效应量
+
+-- 字段完整性 --
+  [完整] study_id        
+  [完整] citation        
+  [完整] outcome         
+  [完整] treatment_mean  
+  [完整] treatment_sd    
+  [完整] n_treatment     
+  [完整] control_mean    
+  [完整] control_sd      
+  [完整] n_control       
+
+-- 数值合理性 --
+  [通过] treatment_mean 全部为正有限值
+  [通过] control_mean 全部为正有限值
+  [通过] treatment_sd 全部为非负有限值
+  [通过] control_sd 全部为非负有限值
+  [通过] n_treatment 全部 ≥ 2
+  [通过] n_control 全部 ≥ 2
+
+-- 结构与样本量 --
+  [通过] study_id 无重复
+  亚组规模 (moderator_om_type):
+    Crop residues          10
+    Slurry                 10
+    Green manure           9
+    Biochar                8
+    Digestate              7
+    Compost                6
+    Livestock manure       3
+
+[结论] 校验通过。可进入效应量计算。

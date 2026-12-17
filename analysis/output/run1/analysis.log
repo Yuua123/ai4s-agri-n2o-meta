@@ -1,0 +1,109 @@
+[2026-12-17 10:19:40] INFO  ================ agri-gas-meta-analysis pipeline ================
+[2026-12-17 10:19:40] INFO  输入: C:\Users\15733\AppData\Roaming\Tencent\Marvis\User\oAN1i2bNuHpFm3mrHvX9JjFANr_o\workspace\conv_22f9f32deeae46369a19fd69c0b0c961\repo\ai4s-agri-n2o-meta\data\derived\valkama2024_n2o_input.csv
+[2026-12-17 10:19:40] INFO  输出目录: C:\Users\15733\AppData\Roaming\Tencent\Marvis\User\oAN1i2bNuHpFm3mrHvX9JjFANr_o\workspace\conv_22f9f32deeae46369a19fd69c0b0c961\repo\ai4s-agri-n2o-meta\analysis\output\run1
+[2026-12-17 10:19:40] INFO  参数: measure=ROM outcome=ALL i2_threshold=60 min_k=3 group=moderator_om_type label_col=citation
+[2026-12-17 10:19:40] INFO  [env] == 环境检查 ==
+[2026-12-17 10:19:40] INFO  [env] R 版本: R version 4.6.1 (2026-06-24 ucrt)
+[2026-12-17 10:19:40] INFO  [env] [通过] R >= 4.2.0
+[2026-12-17 10:19:40] INFO  [env] 
+[2026-12-17 10:19:40] INFO  [env] -- 必需包 --
+[2026-12-17 10:19:40] INFO  [env]   [通过] metafor    5.0.1
+[2026-12-17 10:19:40] INFO  [env]   [通过] ggplot2    4.0.3
+[2026-12-17 10:19:40] INFO  [env]   [通过] readr      2.2.0
+[2026-12-17 10:19:40] INFO  [env]   [通过] dplyr      1.2.1
+[2026-12-17 10:19:40] INFO  [env] 
+[2026-12-17 10:19:40] INFO  [env] -- 可选包（缺失仅降级，不阻塞）--
+[2026-12-17 10:19:40] INFO  [env]   [可用] patchwork  1.3.2
+[2026-12-17 10:19:40] INFO  [env] 
+[2026-12-17 10:19:40] INFO  [env] [结论] 环境满足要求。
+[2026-12-17 10:19:41] INFO  [validate] == 输入契约校验 ==
+[2026-12-17 10:19:41] INFO  [validate] 读入记录数: 53；列数: 27
+[2026-12-17 10:19:41] INFO  [validate] 
+[2026-12-17 10:19:41] INFO  [validate] [模式] raw_statistics —— 由均值/标准差/重复数计算效应量
+[2026-12-17 10:19:41] INFO  [validate] 
+[2026-12-17 10:19:41] INFO  [validate] -- 字段完整性 --
+[2026-12-17 10:19:41] INFO  [validate]   [完整] study_id        
+[2026-12-17 10:19:41] INFO  [validate]   [完整] citation        
+[2026-12-17 10:19:41] INFO  [validate]   [完整] outcome         
+[2026-12-17 10:19:41] INFO  [validate]   [完整] treatment_mean  
+[2026-12-17 10:19:41] INFO  [validate]   [完整] treatment_sd    
+[2026-12-17 10:19:41] INFO  [validate]   [完整] n_treatment     
+[2026-12-17 10:19:41] INFO  [validate]   [完整] control_mean    
+[2026-12-17 10:19:41] INFO  [validate]   [完整] control_sd      
+[2026-12-17 10:19:41] INFO  [validate]   [完整] n_control       
+[2026-12-17 10:19:41] INFO  [validate] 
+[2026-12-17 10:19:41] INFO  [validate] -- 数值合理性 --
+[2026-12-17 10:19:41] INFO  [validate]   [通过] treatment_mean 全部为正有限值
+[2026-12-17 10:19:41] INFO  [validate]   [通过] control_mean 全部为正有限值
+[2026-12-17 10:19:41] INFO  [validate]   [通过] treatment_sd 全部为非负有限值
+[2026-12-17 10:19:41] INFO  [validate]   [通过] control_sd 全部为非负有限值
+[2026-12-17 10:19:41] INFO  [validate]   [通过] n_treatment 全部 ≥ 2
+[2026-12-17 10:19:41] INFO  [validate]   [通过] n_control 全部 ≥ 2
+[2026-12-17 10:19:41] INFO  [validate] 
+[2026-12-17 10:19:41] INFO  [validate] -- 结构与样本量 --
+[2026-12-17 10:19:41] INFO  [validate]   [通过] study_id 无重复
+[2026-12-17 10:19:41] INFO  [validate]   亚组规模 (moderator_om_type):
+[2026-12-17 10:19:41] INFO  [validate]     Crop residues          10
+[2026-12-17 10:19:41] INFO  [validate]     Slurry                 10
+[2026-12-17 10:19:41] INFO  [validate]     Green manure           9
+[2026-12-17 10:19:41] INFO  [validate]     Biochar                8
+[2026-12-17 10:19:41] INFO  [validate]     Digestate              7
+[2026-12-17 10:19:41] INFO  [validate]     Compost                6
+[2026-12-17 10:19:41] INFO  [validate]     Livestock manure       3
+[2026-12-17 10:19:41] INFO  [validate] 
+[2026-12-17 10:19:41] INFO  [validate] [结论] 校验通过。可进入效应量计算。
+[2026-12-17 10:19:41] INFO  [effects] == 效应量计算 ==
+[2026-12-17 10:19:41] INFO  [effects] 度量: ROM
+[2026-12-17 10:19:41] INFO  [effects] 输入模式: raw_statistics（由原始统计量计算）
+[2026-12-17 10:19:41] INFO  [effects] 计算完成：53 条有效效应量（原始 53 条）
+[2026-12-17 10:19:41] INFO  [effects] 
+[2026-12-17 10:19:41] INFO  [effects] -- 效应量分布（对数尺度）--
+[2026-12-17 10:19:41] INFO  [effects]   min = -1.4764 ; median = -0.1162 ; max = 1.0875
+[2026-12-17 10:19:41] INFO  [effects]   抽样方差: min = 0.000773 ; max = 2.010809
+[2026-12-17 10:19:41] INFO  [effects]   对应百分比变化: min = -77.15% ; max = 196.69%
+[2026-12-17 10:19:41] INFO  [pool] 总体: -11.81% [-22.07%, -0.21%], p = 0.0463, k = 53, I2 = 89.2%, tau2 = 0.1336
+[2026-12-17 10:19:42] INFO  [moderator] soil_texture：k<3 未报告的分组 → Clay (C) (k=2); Loam (L) (k=2); Silt (Si) (k=1)
+[2026-12-17 10:19:42] INFO  [moderator] climate_zone：k<3 未报告的分组 → >Dfb-Temperate continental climate (k=1); >Dfc/Dwc/Dsc-Boreal (k=1)
+[2026-12-17 10:19:42] INFO  [moderator] country：k<3 未报告的分组 → Scotland (k=2); Switzerland (k=2); the Netherlands (k=2); Cyprus (k=1); Greece (k=1); Slovakia (k=1); Sweden (k=1)
+[2026-12-17 10:19:42] INFO  [moderator] cropping：k<3 未报告的分组 → Intercropping (k=2)
+[2026-12-17 10:19:42] INFO  [moderator] 亚组表行数 = 36
+[2026-12-17 10:19:42] INFO  [moderator] meta 回归条目 = 7
+[2026-12-17 10:19:42] INFO  [gate-G3] I² = 89.2%，超过门槛，但已提供亚组/回归分析，满足要求。
+[2026-12-17 10:19:42] INFO  [bias] k = 53 ≥ 10，发表偏倚检验可执行。
+[2026-12-17 10:19:43] INFO  [robust]剔除后方向与显著性均未改变，结论稳健。
+[2026-12-17 10:19:43] INFO  [diag] == 诊断 ==
+[2026-12-17 10:19:43] INFO  [diag] 
+[2026-12-17 10:19:43] INFO  [diag] -- 发表偏倚 --
+[2026-12-17 10:19:43] INFO  [diag] k = 53 ≥ 10，发表偏倚检验可执行。
+[2026-12-17 10:19:43] INFO  [diag]   Begg 秩相关: tau = -0.0029, p = 0.9817
+[2026-12-17 10:19:43] INFO  [diag]   Trim-and-fill: 推断缺失研究数 k0 = 0，调整后 -11.81% [-22.07%, -0.21%]
+[2026-12-17 10:19:43] INFO  [diag] 
+[2026-12-17 10:19:43] INFO  [diag] -- 留一法敏感性 --
+[2026-12-17 10:19:43] INFO  [diag]   合并效应范围: -14.06% ~ -9.63%（全模型 -11.81% [-22.07%, -0.21%]）
+[2026-12-17 10:19:43] INFO  [diag]   剔除任一研究后方向翻转数: 0；剔除后 CI 跨越 0 数: 26（共 k=53）
+[2026-12-17 10:19:43] INFO  [diag] 
+[2026-12-17 10:19:43] INFO  [diag] -- 离群与高影响点 --
+[2026-12-17 10:19:43] INFO  [diag]   标记 4 条（只标记不删除）: S12, S29, S31, S38
+[2026-12-17 10:19:43] INFO  [diag] 
+[2026-12-17 10:19:43] INFO  [diag] -- 稳健性 --
+[2026-12-17 10:19:43] INFO  [diag]  剔除后方向与显著性均未改变，结论稳健。
+[2026-12-17 10:19:47] INFO  [plot] meta 回归图: metareg_om_cn.png
+[2026-12-17 10:19:48] INFO  [plot] forest → forest_plot.png
+[2026-12-17 10:19:48] INFO  [plot] funnel → funnel_plot.png
+[2026-12-17 10:19:48] INFO  [plot] baujat → baujat_plot.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_om_type → subgroup_forest_om_type.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_om_group → subgroup_forest_om_group.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_input_strategy → subgroup_forest_input_strategy.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_soil_texture → subgroup_forest_soil_texture.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_climate_zone → subgroup_forest_climate_zone.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_country → subgroup_forest_country.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_crop → subgroup_forest_crop.png
+[2026-12-17 10:19:48] INFO  [plot] subgroup_cropping → subgroup_forest_cropping.png
+[2026-12-17 10:19:48] INFO  [plot] metareg_om_cn → metareg_om_cn.png
+[2026-12-17 10:19:48] INFO  [report] report.md 与 summary.txt 已生成
+[2026-12-17 10:19:48] INFO  ================ 完成 ================
+[2026-12-17 10:19:48] INFO  产物清单:
+[2026-12-17 10:19:48] INFO    - analysis.log
+[2026-12-17 10:19:48] INFO    - data/baujat_data.csv
+[2026-12-17 10:19:48] INFO    - data/diagnostics.txt
+[2026-12

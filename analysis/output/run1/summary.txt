@@ -1,0 +1,91 @@
+agri-gas-meta-analysis :: SUMMARY
+============================================================
+generated   : 2026-12-17 10:19:48
+input       : valkama2024_n2o_input.csv
+outcome     : cumulative_N2O
+measure     : ROM
+k           : 53
+------------------------------------------------------------
+OVERALL (REML random effects)
+  lnRR      : -0.1257 [-0.2494, -0.0021]
+  pct change: -11.81% [-22.07%, -0.21%]
+  p         : 0.0463 (达到统计显著)
+  tau2      : 0.13362
+  I2        : 89.19% (很高)
+  QE        : 212.44, p = 0.0000
+------------------------------------------------------------
+HETEROGENEITY GATE (G3)
+  I² = 89.2%，超过门槛，但已提供亚组/回归分析，满足要求。
+------------------------------------------------------------
+SUBGROUPS
+  om_type          Crop residues        k=10    -6.59% [ -14.68,    2.27]  p=0.1401  I2=6.7%
+  om_type          Slurry               k=10     6.69% [ -23.57,   48.91]  p=0.7036  I2=77.6%
+  om_type          Green manure         k= 9   -16.45% [ -49.58,   38.44]  p=0.4854  I2=84.1%
+  om_type          Biochar              k= 8   -32.83% [ -48.91,  -11.70]  p=0.0044  I2=83.6%
+  om_type          Digestate            k= 7    16.30% [ -16.37,   61.72]  p=0.3695  I2=67.3%
+  om_type          Compost              k= 6   -25.08% [ -31.90,  -17.58]  p=0.0000  I2=0.0%
+  om_type          Livestock manure     k= 3    -2.94% [ -14.46,   10.13]  p=0.6431  I2=0.0%
+  om_group         Other organic inputs k=39    -1.80% [ -15.87,   14.63]  p=0.8181  I2=85.3%
+  om_group         Biochar & Compost    k=14   -28.51% [ -38.96,  -16.26]  p=0.0000  I2=80.7%
+  input_strategy   OM+N                 k=32    -5.79% [ -19.99,   10.93]  p=0.4741  I2=90.8%
+  input_strategy   OM alone             k=21   -20.49% [ -33.60,   -4.79]  p=0.0127  I2=79.4%
+  soil_texture     Sandy loam (SL)      k=12    -0.91% [  -5.72,    4.16]  p=0.7202  I2=0.0%
+  soil_texture     Silt loam (SiL)      k=12   -25.28% [ -40.80,   -5.69]  p=0.0142  I2=90.4%
+  soil_texture     Silty clay loam (SiC k= 7    -2.81% [ -43.01,   65.75]  p=0.9167  I2=77.6%
+  soil_texture     Clay loam (CL)       k= 5   -27.51% [ -46.15,   -2.41]  p=0.0339  I2=72.7%
+  soil_texture     Sandy clay loam (SCL k= 5   -10.98% [ -22.37,    2.08]  p=0.0959  I2=0.0%
+  soil_texture     Loamy sand (LS)      k= 4    -1.90% [ -24.27,   27.06]  p=0.8843  I2=0.0%
+  soil_texture     Sand (unspecified, S k= 3   -36.64% [ -54.04,  -12.67]  p=0.0053  I2=0.0%
+  climate_zone     >Cfb-Oceanic         k=31   -14.11% [ -28.43,    3.08]  p=0.1022  I2=89.8%
+  climate_zone     >BS-semi-arid        k= 9    -4.05% [ -10.60,    2.97]  p=0.2512  I2=6.4%
+  climate_zone     >Csa-Mediterranean h k= 5   -26.93% [ -34.92,  -17.97]  p=0.0000  I2=0.0%
+  climate_zone     >Cfa-Humid subtropic k= 3   -15.70% [ -35.85,   10.76]  p=0.2201  I2=0.0%
+  climate_zone     >Dfb/Dwb/Dsb-Warm su k= 3    33.60% [ -37.11,  183.82]  p=0.4511  I2=76.4%
+  country          Spain                k=13    -1.53% [  -5.88,    3.01]  p=0.5015  I2=0.0%
+  country          Germany              k=11   -15.17% [ -33.36,    7.98]  p=0.1814  I2=81.6%
+  country          Italy                k= 4   -15.87% [ -35.52,    9.77]  p=0.2030  I2=0.0%
+  country          Denmark              k= 3     2.09% [ -28.06,   44.86]  p=0.9080  I2=0.0%
+  country          England              k= 3   -37.75% [ -74.23,   50.39]  p=0.2922  I2=90.7%
+  country          Finland              k= 3    33.60% [ -37.11,  183.82]  p=0.4511  I2=76.4%
+  country          France               k= 3   -27.04% [ -51.44,    9.62]  p=0.1291  I2=66.2%
+  country          Norway               k= 3   -21.19% [ -53.34,   33.11]  p=0.3731  I2=67.0%
+  crop             non-legume           k=47    -9.34% [ -20.83,    3.83]  p=0.1565  I2=90.2%
+  crop             legume               k= 3   -27.34% [ -35.43,  -18.23]  p=0.0000  I2=0.0%
+  crop             mixed                k= 3   -34.52% [ -53.24,   -8.31]  p=0.0137  I2=0.0%
+  cropping         Monoculture          k=31    -5.71% [ -18.52,    9.11]  p=0.4298  I2=87.6%
+  cropping         Crop rotation        k=20   -23.23% [ -38.77,   -3.75]  p=0.0220  I2=81.9%
+------------------------------------------------------------
+META-REGRESSION
+  om_cn                k=39  slope= -0.00211  se= 0.00105  p=0.0456  R2=14.0%
+  amount_om            k=39  slope= -0.00394  se= 0.00417  p=0.3447  R2=1.7%
+  amount_n             k=52  slope= -0.00078  se= 0.00058  p=0.1839  R2=6.1%
+  soil_ph              k=50  slope= -0.00997  se= 0.06547  p=0.8789  R2=0.0%
+  soil_oc              k=52  slope= -0.02619  se= 0.07374  p=0.7224  R2=0.0%
+  duration_days        k=53  slope=  0.00019  se= 0.00034  p=0.5679  R2=0.0%
+  total_n_treat        k=52  slope= -0.00061  se= 0.00049  p=0.2119  R2=4.2%
+------------------------------------------------------------
+PUBLICATION BIAS (G5)
+  k = 53 ≥ 10，发表偏倚检验可执行。
+  Egger: intercept=-0.1224 z=-0.035 p=0.9721
+  Begg : tau=-0.0029 p=0.9817
+  Trim-fill: k0=0, adjusted=-11.81% [-22.07%, -0.21%]
+------------------------------------------------------------
+ROBUSTNESS
+  leave1out range: -14.06% ~ -9.63%
+  flagged (not removed): 4
+  verdict: 剔除后方向与显著性均未改变，结论稳健。
+------------------------------------------------------------
+FIGURES
+  forest                   forest_plot.png
+  funnel                   funnel_plot.png
+  baujat                   baujat_plot.png
+  subgroup_om_type         subgroup_forest_om_type.png
+  subgroup_om_group        subgroup_forest_om_group.png
+  subgroup_input_strategy  subgroup_forest_input_strategy.png
+  subgroup_soil_texture    subgroup_forest_soil_texture.png
+  subgroup_climate_zone    subgroup_forest_climate_zone.png
+  subgroup_country         subgroup_forest_country.png
+  subgroup_crop            subgroup_forest_crop.png
+  subgroup_cropping        subgroup_forest_cropping.png
+  metareg_om_cn            metareg_om_cn.png
+============================================================
