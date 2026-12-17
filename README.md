@@ -181,7 +181,8 @@ control_mean, control_sd, n_control
 │       ├── report.md  summary.txt  analysis.log  rerun.sh
 │       ├── data/                      # 各关卡表格
 │       └── figures/                   # 森林图、漏斗图、Baujat、亚组面板
-└── docs/                              # GitHub Pages 报告站点
+├── index.html                         # GitHub Pages 报告站点（引用 run1/figures）
+└── .nojekyll                          # 关闭 Jekyll 处理
 ```
 
 SKILL 目录不依赖仓库其他部分，拷到别的项目里改一个 `--input` 就能用。
